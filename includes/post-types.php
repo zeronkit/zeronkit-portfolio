@@ -3,8 +3,8 @@
  * Content types: projects (public portfolio), services and kind words (edited in the
  * admin, shown by the theme) and inquiries (private copies of contact form messages).
  *
- * The names (zkt_project and so on) are shared with the ZeronKit themes and with the
- * older ZeronKit Themes Core plugin, so existing content keeps working.
+ * The names (zeronkit1_project and so on) are shared with the ZeronKit themes. Content saved
+ * under the old zkt_ names is renamed once by includes/upgrade.php.
  *
  * @package zeronkit-portfolio
  */
@@ -12,11 +12,11 @@
 defined( 'ABSPATH' ) || exit;
 
 /** Registers the taxonomies and post types. */
-function zeronkit_portfolio_register_types() {
+function zeronkit1_register_types() {
 	// Taxonomies first, so /portfolio/category/... rules come before the project attachment rules.
 	register_taxonomy(
-		'zkt_category',
-		'zkt_project',
+		'zeronkit1_category',
+		'zeronkit1_project',
 		array(
 			'labels'            => array(
 				'name'          => __( 'Project Categories', 'zeronkit-portfolio' ),
@@ -33,8 +33,8 @@ function zeronkit_portfolio_register_types() {
 	);
 
 	register_taxonomy(
-		'zkt_project_type',
-		'zkt_project',
+		'zeronkit1_project_type',
+		'zeronkit1_project',
 		array(
 			'labels'            => array(
 				'name'          => __( 'Project Types', 'zeronkit-portfolio' ),
@@ -51,8 +51,8 @@ function zeronkit_portfolio_register_types() {
 	);
 
 	register_taxonomy(
-		'zkt_place',
-		'zkt_project',
+		'zeronkit1_place',
+		'zeronkit1_project',
 		array(
 			'labels'            => array(
 				'name'          => __( 'Places', 'zeronkit-portfolio' ),
@@ -70,7 +70,7 @@ function zeronkit_portfolio_register_types() {
 
 	// Only real words from real clients. The sample content adds none on purpose.
 	register_post_type(
-		'zkt_testimonial',
+		'zeronkit1_quote',
 		array(
 			'labels'        => array(
 				'name'          => __( 'Kind Words', 'zeronkit-portfolio' ),
@@ -88,7 +88,7 @@ function zeronkit_portfolio_register_types() {
 	);
 
 	register_post_type(
-		'zkt_project',
+		'zeronkit1_project',
 		array(
 			'labels'        => array(
 				'name'          => __( 'Projects', 'zeronkit-portfolio' ),
@@ -111,7 +111,7 @@ function zeronkit_portfolio_register_types() {
 	);
 
 	register_post_type(
-		'zkt_service',
+		'zeronkit1_service',
 		array(
 			'labels'        => array(
 				'name'          => __( 'Services', 'zeronkit-portfolio' ),
@@ -129,7 +129,7 @@ function zeronkit_portfolio_register_types() {
 	);
 
 	register_post_type(
-		'zkt_inquiry',
+		'zeronkit1_inquiry',
 		array(
 			'labels'          => array(
 				'name'          => __( 'Inquiries', 'zeronkit-portfolio' ),
@@ -147,7 +147,7 @@ function zeronkit_portfolio_register_types() {
 		)
 	);
 }
-add_action( 'init', 'zeronkit_portfolio_register_types' );
+add_action( 'init', 'zeronkit1_register_types' );
 
 // The portfolio archive lists every project in the editor's order, so the category filters can work in the browser.
 add_action(
@@ -156,7 +156,7 @@ add_action(
 		if ( is_admin() || ! $q->is_main_query() ) {
 			return;
 		}
-		if ( $q->is_post_type_archive( 'zkt_project' ) || $q->is_tax( array( 'zkt_category', 'zkt_project_type', 'zkt_place' ) ) ) {
+		if ( $q->is_post_type_archive( 'zeronkit1_project' ) || $q->is_tax( array( 'zeronkit1_category', 'zeronkit1_project_type', 'zeronkit1_place' ) ) ) {
 			$q->set( 'posts_per_page', 100 ); // shortcut: filters need every item on one page, add pagination past about 100 projects.
 			$q->set(
 				'orderby',

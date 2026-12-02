@@ -14,7 +14,7 @@
 defined( 'ABSPATH' ) || exit;
 
 return array(
-	// Keys match assets/samples/sample-<key>.jpg
+	// Keys match assets/samples/sample-<key>.jpg.
 	'alts'     => array(
 		'01' => 'Sample picture in warm grey tones with soft rounded shapes',
 		'02' => 'Sample picture in cool grey tones with a wide band',
@@ -197,7 +197,7 @@ return array(
 		),
 	),
 
-	// General photography advice, so the journal has something real to show
+	// General photography advice, so the journal has something real to show.
 	'posts'    => array(
 		array(
 			'title'   => 'How to prepare for a portrait session',
@@ -230,7 +230,10 @@ return array(
 	),
 
 	'pages'    => array(
-		'home'           => array( 'title' => 'Home', 'content' => '' ),
+		'home'           => array(
+			'title'   => 'Home',
+			'content' => '',
+		),
 		'about'          => array(
 			'title'   => 'About',
 			'photo'   => '16',

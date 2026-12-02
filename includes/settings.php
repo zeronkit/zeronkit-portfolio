@@ -1,9 +1,9 @@
 <?php
 /**
- * Site details (Settings > ZeronKit Portfolio). The themes read them through zkt_info().
+ * Site details (Settings > ZeronKit Portfolio). The themes read them through zeronkit1_info().
  *
- * The values live in the zkt_settings option, shared with the older ZeronKit Themes
- * Core plugin, so a site can switch between the two without typing anything again.
+ * The values live in the zeronkit1_settings option. Settings saved by an older version (or by
+ * ZeronKit Themes Core) under zkt_settings are moved there once by includes/upgrade.php.
  * Keys this plugin does not show (for example the old footer credit switch) are kept.
  *
  * @package zeronkit-portfolio
@@ -12,7 +12,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /** Settings sections: title and help text. */
-function zeronkit_portfolio_settings_sections() {
+function zeronkit1_settings_sections() {
 	return array(
 		'brand'   => array( __( 'Brand', 'zeronkit-portfolio' ), __( 'The wordmark is the site title in Settings > General. These fields fill in the rest.', 'zeronkit-portfolio' ) ),
 		'contact' => array( __( 'Contact', 'zeronkit-portfolio' ), __( 'Shown in footers, on the contact page and in the structured data.', 'zeronkit-portfolio' ) ),
@@ -22,7 +22,7 @@ function zeronkit_portfolio_settings_sections() {
 }
 
 /** Fields: label, section, input kind. */
-function zeronkit_portfolio_settings_fields() {
+function zeronkit1_settings_fields() {
 	return array(
 		'monogram'       => array( __( 'Monogram letter', 'zeronkit-portfolio' ), 'brand', 'letter' ),
 		'tagline'        => array( __( 'Hero tagline', 'zeronkit-portfolio' ), 'brand', 'text' ),
@@ -44,9 +44,9 @@ function zeronkit_portfolio_settings_fields() {
 }
 
 /** Defaults, read from the WordPress settings wherever one exists. */
-function zeronkit_portfolio_settings_defaults() {
+function zeronkit1_settings_defaults() {
 	return array(
-		'monogram'       => zeronkit_portfolio_first_letter( wp_strip_all_tags( (string) get_bloginfo( 'name' ) ) ),
+		'monogram'       => zeronkit1_first_letter( wp_strip_all_tags( (string) get_bloginfo( 'name' ) ) ),
 		'tagline'        => wp_strip_all_tags( (string) get_bloginfo( 'description' ) ),
 		'intro'          => '',
 		'email'          => (string) get_option( 'admin_email' ),
@@ -72,7 +72,7 @@ function zeronkit_portfolio_settings_defaults() {
  * @param string $text Any text.
  * @return string
  */
-function zeronkit_portfolio_first_letter( $text ) {
+function zeronkit1_first_letter( $text ) {
 	return preg_match( '/\p{L}/u', (string) $text, $m ) ? mb_strtoupper( $m[0] ) : 'Z';
 }
 
@@ -83,9 +83,9 @@ function zeronkit_portfolio_first_letter( $text ) {
  * @param string $key Detail name.
  * @return string|array
  */
-function zkt_info( $key = '' ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public API name the ZeronKit themes call.
-	$defaults = zeronkit_portfolio_settings_defaults();
-	$saved    = (array) get_option( 'zkt_settings', array() );
+function zeronkit1_info( $key = '' ) {
+	$defaults = zeronkit1_settings_defaults();
+	$saved    = (array) get_option( 'zeronkit1_settings', array() );
 	$all      = array();
 	foreach ( $defaults as $k => $default ) {
 		$value     = isset( $saved[ $k ] ) && is_scalar( $saved[ $k ] ) ? (string) $saved[ $k ] : '';
@@ -95,33 +95,33 @@ function zkt_info( $key = '' ) { // phpcs:ignore WordPress.NamingConventions.Pre
 }
 
 /** The site name used as the wordmark. */
-function zkt_site_name() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public API name the ZeronKit themes call.
+function zeronkit1_site_name() {
 	$name = wp_strip_all_tags( (string) get_bloginfo( 'name' ) );
 	return '' !== trim( $name ) ? $name : 'ZeronKit';
 }
 
 /** The single monogram letter. */
-function zkt_monogram() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public API name the ZeronKit themes call.
-	$letter = trim( (string) zkt_info( 'monogram' ) );
-	return '' !== $letter ? mb_substr( $letter, 0, 1 ) : zeronkit_portfolio_first_letter( zkt_site_name() );
+function zeronkit1_monogram() {
+	$letter = trim( (string) zeronkit1_info( 'monogram' ) );
+	return '' !== $letter ? mb_substr( $letter, 0, 1 ) : zeronkit1_first_letter( zeronkit1_site_name() );
 }
 
 /** The hero tagline, falling back to the WordPress tagline. */
-function zkt_tagline() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public API name the ZeronKit themes call.
-	$tagline = trim( (string) zkt_info( 'tagline' ) );
+function zeronkit1_tagline() {
+	$tagline = trim( (string) zeronkit1_info( 'tagline' ) );
 	return '' !== $tagline ? $tagline : wp_strip_all_tags( (string) get_bloginfo( 'description' ) );
 }
 
 /** The homepage introduction, falling back to the tagline so a page is never empty. */
-function zkt_intro() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public API name the ZeronKit themes call.
-	$intro = trim( (string) zkt_info( 'intro' ) );
-	return '' !== $intro ? $intro : zkt_tagline();
+function zeronkit1_intro() {
+	$intro = trim( (string) zeronkit1_info( 'intro' ) );
+	return '' !== $intro ? $intro : zeronkit1_tagline();
 }
 
 add_action(
 	'admin_menu',
 	static function () {
-		add_options_page( __( 'ZeronKit Portfolio', 'zeronkit-portfolio' ), __( 'ZeronKit Portfolio', 'zeronkit-portfolio' ), 'manage_options', 'zeronkit-portfolio', 'zeronkit_portfolio_render_settings_page' );
+		add_options_page( __( 'ZeronKit Portfolio', 'zeronkit-portfolio' ), __( 'ZeronKit Portfolio', 'zeronkit-portfolio' ), 'manage_options', 'zeronkit-portfolio', 'zeronkit1_render_settings_page' );
 	}
 );
 
@@ -129,17 +129,17 @@ add_action(
 	'admin_init',
 	static function () {
 		register_setting(
-			'zeronkit_portfolio',
-			'zkt_settings',
+			'zeronkit1_portfolio',
+			'zeronkit1_settings',
 			array(
 				'type'              => 'array',
-				'sanitize_callback' => 'zeronkit_portfolio_sanitize_settings',
+				'sanitize_callback' => 'zeronkit1_sanitize_settings',
 				'default'           => array(),
 			)
 		);
-		foreach ( zeronkit_portfolio_settings_sections() as $sid => $section ) {
+		foreach ( zeronkit1_settings_sections() as $sid => $section ) {
 			add_settings_section(
-				'zeronkit_portfolio_' . $sid,
+				'zeronkit1_' . $sid,
 				$section[0],
 				static function () use ( $section ) {
 					echo '<p class="description">' . esc_html( $section[1] ) . '</p>';
@@ -147,13 +147,13 @@ add_action(
 				'zeronkit-portfolio'
 			);
 		}
-		foreach ( zeronkit_portfolio_settings_fields() as $key => $field ) {
+		foreach ( zeronkit1_settings_fields() as $key => $field ) {
 			add_settings_field(
 				'zeronkit-portfolio-' . $key,
 				$field[0],
-				'zeronkit_portfolio_render_field',
+				'zeronkit1_render_field',
 				'zeronkit-portfolio',
-				'zeronkit_portfolio_' . $field[1],
+				'zeronkit1_' . $field[1],
 				array(
 					'key'       => $key,
 					'kind'      => $field[2],
@@ -170,10 +170,10 @@ add_action(
  * @param mixed $input Submitted values.
  * @return array
  */
-function zeronkit_portfolio_sanitize_settings( $input ) {
+function zeronkit1_sanitize_settings( $input ) {
 	$input = is_array( $input ) ? $input : array();
-	$out   = (array) get_option( 'zkt_settings', array() );
-	foreach ( zeronkit_portfolio_settings_fields() as $k => $field ) {
+	$out   = (array) get_option( 'zeronkit1_settings', array() );
+	foreach ( zeronkit1_settings_fields() as $k => $field ) {
 		$v         = isset( $input[ $k ] ) && is_scalar( $input[ $k ] ) ? (string) $input[ $k ] : '';
 		$out[ $k ] = match ( $field[2] ) {
 			'email'    => sanitize_email( $v ),
@@ -192,10 +192,10 @@ function zeronkit_portfolio_sanitize_settings( $input ) {
  *
  * @param array $args key, kind.
  */
-function zeronkit_portfolio_render_field( array $args ) {
+function zeronkit1_render_field( array $args ) {
 	$key   = $args['key'];
-	$value = (string) zkt_info( $key );
-	$name  = 'zkt_settings[' . $key . ']';
+	$value = (string) zeronkit1_info( $key );
+	$name  = 'zeronkit1_settings[' . $key . ']';
 	$id    = 'zeronkit-portfolio-' . $key;
 	switch ( $args['kind'] ) {
 		case 'checkbox':
@@ -214,13 +214,13 @@ function zeronkit_portfolio_render_field( array $args ) {
 }
 
 /** The settings page. */
-function zeronkit_portfolio_render_settings_page() {
+function zeronkit1_render_settings_page() {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		return;
 	}
 	echo '<div class="wrap"><h1>' . esc_html( get_admin_page_title() ) . '</h1>';
 	echo '<form method="post" action="options.php">';
-	settings_fields( 'zeronkit_portfolio' );
+	settings_fields( 'zeronkit1_portfolio' );
 	do_settings_sections( 'zeronkit-portfolio' );
 	submit_button();
 	echo '</form></div>';
@@ -237,7 +237,7 @@ add_filter(
 			'show_places' => 'zkt-places',
 		);
 		foreach ( $map as $key => $class ) {
-			if ( '1' === zkt_info( $key ) ) {
+			if ( '1' === zeronkit1_info( $key ) ) {
 				$classes[] = $class;
 			}
 		}
@@ -246,7 +246,7 @@ add_filter(
 );
 
 add_filter(
-	'plugin_action_links_' . plugin_basename( ZERONKIT_PORTFOLIO_DIR . 'zeronkit-portfolio.php' ),
+	'plugin_action_links_' . plugin_basename( ZERONKIT1_DIR . 'zeronkit-portfolio.php' ),
 	static function ( $links ) {
 		array_unshift( $links, '<a href="' . esc_url( admin_url( 'options-general.php?page=zeronkit-portfolio' ) ) . '">' . esc_html__( 'Settings', 'zeronkit-portfolio' ) . '</a>' );
 		return $links;

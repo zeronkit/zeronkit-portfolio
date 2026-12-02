@@ -11,12 +11,12 @@ defined( 'ABSPATH' ) || exit;
 add_action(
 	'wp_enqueue_scripts',
 	static function () {
-		wp_enqueue_style( 'zeronkit-portfolio', ZERONKIT_PORTFOLIO_URL . 'assets/css/zeronkit-portfolio.css', array(), ZERONKIT_PORTFOLIO_VERSION );
+		wp_enqueue_style( 'zeronkit1-portfolio', ZERONKIT1_URL . 'assets/css/zeronkit-portfolio.css', array(), ZERONKIT1_VERSION );
 		wp_enqueue_script(
-			'zeronkit-portfolio',
-			ZERONKIT_PORTFOLIO_URL . 'assets/js/zeronkit-portfolio.js',
+			'zeronkit1-portfolio',
+			ZERONKIT1_URL . 'assets/js/zeronkit-portfolio.js',
 			array(),
-			ZERONKIT_PORTFOLIO_VERSION,
+			ZERONKIT1_VERSION,
 			array(
 				'strategy'  => 'defer',
 				'in_footer' => true,
@@ -28,7 +28,7 @@ add_action(
 			'next'   => __( 'Next image', 'zeronkit-portfolio' ),
 			'close'  => __( 'Close', 'zeronkit-portfolio' ),
 		);
-		wp_add_inline_script( 'zeronkit-portfolio', 'var zeronkitPortfolioText = ' . wp_json_encode( $strings ) . ';', 'before' );
+		wp_add_inline_script( 'zeronkit1-portfolio', 'var zeronkitPortfolioText = ' . wp_json_encode( $strings ) . ';', 'before' );
 	},
 	5
 );

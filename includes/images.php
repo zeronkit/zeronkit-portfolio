@@ -1,7 +1,6 @@
 <?php
 /**
- * Image sizes used by zkt_image() and the lightbox. The names are shared with the
- * ZeronKit themes and the older ZeronKit Themes Core plugin.
+ * Image sizes used by zeronkit1_image() and the lightbox.
  *
  * @package zeronkit-portfolio
  */
@@ -11,10 +10,10 @@ defined( 'ABSPATH' ) || exit;
 add_action(
 	'after_setup_theme',
 	static function () {
-		add_image_size( 'zkt-sm', 640, 0 );
-		add_image_size( 'zkt-md', 1024, 0 );
-		add_image_size( 'zkt-lg', 1600, 0 );
-		add_image_size( 'zkt-xl', 2400, 0 );
+		add_image_size( 'zeronkit1-sm', 640, 0 );
+		add_image_size( 'zeronkit1-md', 1024, 0 );
+		add_image_size( 'zeronkit1-lg', 1600, 0 );
+		add_image_size( 'zeronkit1-xl', 2400, 0 );
 	},
 	5
 );
